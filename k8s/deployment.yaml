@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+
+kind: Deployment
+metadata:
+  name: gestion-taches
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gestion-taches
+  template:
+    metadata:
+      labels:
+        app: gestion-taches
+    spec:
+      containers:
+        - name: gestion-taches
+          image: gestion-taches:1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "100m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+          readinessProbe:
+            httpGet:
+              path: /api/taches
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /api/taches
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 15
